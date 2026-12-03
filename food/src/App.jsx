@@ -20,7 +20,7 @@ function AdX({ slot, width, height }) {
     ins.style.height = height + "px";
     ins.setAttribute("data-ad-client", "ca-pub-9045172779264386");
     ins.setAttribute("data-ad-slot", slot);
-    ins.setAttribute("data-tag-src", "gamtg");
+    ins.setAttribute("data-tag-src", "gam");
     ref.current.appendChild(ins);
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) {}
   }, [slot]);
