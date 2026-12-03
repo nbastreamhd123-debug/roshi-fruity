@@ -8,6 +8,24 @@ import Apple from "./assets/Apple.jpg"
 import Banana from "./assets/Banana.jpg"
 import orange from "./assets/orange.jpg"
 import fruite2 from "./assets/fruite2.jpg"
+function AdX({ slot, width, height }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!ref.current) return;
+    ref.current.innerHTML = "";
+    const ins = document.createElement("ins");
+    ins.className = "adsbygoogle";
+    ins.style.display = "inline-block";
+    ins.style.width = width + "px";
+    ins.style.height = height + "px";
+    ins.setAttribute("data-ad-client", "ca-pub-9045172779264386");
+    ins.setAttribute("data-ad-slot", slot);
+    ins.setAttribute("data-tag-src", "gamtg");
+    ref.current.appendChild(ins);
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) {}
+  }, [slot]);
+  return <div ref={ref} style={{textAlign:"center", margin:"15px 0"}} />;
+}
 const WP_API = "https://985680751.online/wp-json/wp/v2/posts?per_page=100&orderby=date&order=desc&_embed"
 
 // Mock data for fruits with local images
@@ -1041,15 +1059,15 @@ useEffect(() => {
 ) : selectedPost ? (
         <div className="min-h-screen bg-white">
           <div style={{ maxWidth: "680px", margin: "0 auto", padding: "32px 20px" }}>
-            <div style={{textAlign:"center", margin:"10px 0"}} dangerouslySetInnerHTML={{__html: `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle_direct.js?client=ca-pub-9045172779264386" crossorigin="anonymous"></script><ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px" data-ad-client="ca-pub-9045172779264386" data-ad-slot="728x90_Top" data-tag-src="gamtg"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>`}} />
+           <AdX slot="728x90_Top" width={728} height={90} />
             <h1 className="text-3xl md:text-4xl font-bold mb-2 leading-tight">{selectedPost.title}</h1>
             <p className="text-sm text-muted-foreground mb-6">{selectedPost.date ? new Date(selectedPost.date).toLocaleDateString() : ""}</p>
            
           <img src={selectedPost.image} alt={selectedPost.title} className="w-full rounded-lg mb-6" style={{ maxHeight: "380px", objectFit: "cover", display: "block", maxWidth: "680px", width: "100%", margin: "0 auto" }} />
-            <div style={{textAlign:"center", margin:"15px 0"}} dangerouslySetInnerHTML={{__html: `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle_direct.js?client=ca-pub-9045172779264386" crossorigin="anonymous"></script><ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-9045172779264386" data-ad-slot="300x250_InPost" data-tag-src="gamtg"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>`}} />
+            <AdX slot="300x250_InPost" width={300} height={250} />
             <div className="[&>p]:mb-6 [&>p]:leading-[1.9] [&>p]:text-" dangerouslySetInnerHTML={{ __html: selectedPost.bodyHtml || selectedPost.body }} />
             <div className="flex gap-2">
-              <div style={{textAlign:"center", margin:"15px 0"}} dangerouslySetInnerHTML={{__html: `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle_direct.js?client=ca-pub-9045172779264386" crossorigin="anonymous"></script><ins class="adsbygoogle" style="display:inline-block;width:336px;height:280px" data-ad-client="ca-pub-9045172779264386" data-ad-slot="336x280_Middle" data-tag-src="gamtg"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>`}} />
+              <AdX slot="336x280_Middle" width={336} height={280} />
               <button
                 className="btn btn-default"
                 onClick={() => {
