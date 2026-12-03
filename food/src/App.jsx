@@ -1041,12 +1041,15 @@ useEffect(() => {
 ) : selectedPost ? (
         <div className="min-h-screen bg-white">
           <div style={{ maxWidth: "680px", margin: "0 auto", padding: "32px 20px" }}>
+            <div style={{textAlign:"center", margin:"10px 0"}} dangerouslySetInnerHTML={{__html: `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle_direct.js?client=ca-pub-9045172779264386" crossorigin="anonymous"></script><ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px" data-ad-client="ca-pub-9045172779264386" data-ad-slot="728x90_Top" data-tag-src="gamtg"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>`}} />
             <h1 className="text-3xl md:text-4xl font-bold mb-2 leading-tight">{selectedPost.title}</h1>
             <p className="text-sm text-muted-foreground mb-6">{selectedPost.date ? new Date(selectedPost.date).toLocaleDateString() : ""}</p>
            
           <img src={selectedPost.image} alt={selectedPost.title} className="w-full rounded-lg mb-6" style={{ maxHeight: "380px", objectFit: "cover", display: "block", maxWidth: "680px", width: "100%", margin: "0 auto" }} />
+            <div style={{textAlign:"center", margin:"15px 0"}} dangerouslySetInnerHTML={{__html: `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle_direct.js?client=ca-pub-9045172779264386" crossorigin="anonymous"></script><ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-9045172779264386" data-ad-slot="300x250_InPost" data-tag-src="gamtg"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>`}} />
             <div className="[&>p]:mb-6 [&>p]:leading-[1.9] [&>p]:text-" dangerouslySetInnerHTML={{ __html: selectedPost.bodyHtml || selectedPost.body }} />
             <div className="flex gap-2">
+              <div style={{textAlign:"center", margin:"15px 0"}} dangerouslySetInnerHTML={{__html: `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle_direct.js?client=ca-pub-9045172779264386" crossorigin="anonymous"></script><ins class="adsbygoogle" style="display:inline-block;width:336px;height:280px" data-ad-client="ca-pub-9045172779264386" data-ad-slot="336x280_Middle" data-tag-src="gamtg"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>`}} />
               <button
                 className="btn btn-default"
                 onClick={() => {
