@@ -15,12 +15,12 @@ function AdX({ slot, width, height }) {
     ref.current.innerHTML = "";
     const ins = document.createElement("ins");
     ins.className = "adsbygoogle";
-    ins.style.display = "inline-block";
+    ins.style.display = "block";
     ins.style.width = width + "px";
     ins.style.height = height + "px";
-    ins.setAttribute("data-ad-client", "ca-pub-9045172779264386");
-    ins.setAttribute("data-ad-slot", slot);
-    ins.setAttribute("data-tag-src", "gam");
+    ins.setAttribute("data-ad-client", "ca-pub-3784207584487960");
+    ins.setAttribute("data-ad-format", "auto");
+    ins.setAttribute("data-full-width-responsive", "true");
     ref.current.appendChild(ins);
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) {}
   }, [slot]);
