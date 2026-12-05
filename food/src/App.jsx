@@ -18,7 +18,7 @@ function AdX({ slot, width, height }) {
     ins.style.display = "block";
     ins.style.width = width + "px";
     ins.style.height = height + "px";
-    ins.setAttribute("data-ad-client", "ca-pub-3784207584487960");
+    ins.setAttribute("data-ad-client", "ca-pub-9045172779264386");
     ins.setAttribute("data-ad-format", "auto");
     ins.setAttribute("data-full-width-responsive", "true");
     ref.current.appendChild(ins);
