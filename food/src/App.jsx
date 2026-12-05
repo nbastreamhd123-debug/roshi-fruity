@@ -1074,10 +1074,10 @@ useEffect(() => {
           <img src={selectedPost.image} alt={selectedPost.title} className="w-full rounded-lg mb-6" style={{ maxHeight: "380px", objectFit: "cover", display: "block", maxWidth: "680px", width: "100%", margin: "0 auto" }} />
             <AdX slot="300x250_InPost" width={300} height={250} />
             <div className="[&>p]:mb-6 [&>p]:leading-[1.9] [&>p]:text-" dangerouslySetInnerHTML={{ __html: selectedPost.bodyHtml || selectedPost.body }} />
-            <div className="flex gap-2">
-              <AdX slot="336x280_Middle" width={336} height={280} />
-              <button
-                className="btn btn-default"
+<AdX slot="300x250_InPost" width={300} height={250} />
+<div className="flex gap-2">
+<button
+   className="btn btn-default"
                 onClick={() => {
                 navigator.clipboard.writeText(window.location.origin + "/.netlify/functions/og?post=" + selectedPost.slug)
                   alert("Link Copy Ho Gaya!")
