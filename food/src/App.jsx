@@ -9,22 +9,30 @@ import Banana from "./assets/Banana.jpg"
 import orange from "./assets/orange.jpg"
 import fruite2 from "./assets/fruite2.jpg"
 function AdX({ slot, width, height }) {
-  const ref = useRef(null);
+  const divIdRef = useRef(null);
+  if (!divIdRef.current) {
+    divIdRef.current = "adx-" + slot + "-" + Math.random().toString(36).slice(2, 7);
+  }
+  const divId = divIdRef.current;
+
   useEffect(() => {
-    if (!ref.current) return;
-    ref.current.innerHTML = "";
-    const ins = document.createElement("ins");
-    ins.className = "adsbygoogle";
-    ins.style.display = "block";
-    ins.style.width = width + "px";
-    ins.style.height = height + "px";
-    ins.setAttribute("data-ad-client", "ca-pub-9045172779264386");
-    ins.setAttribute("data-ad-format", "auto");
-    ins.setAttribute("data-full-width-responsive", "true");
-    ref.current.appendChild(ins);
-    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) {}
-  }, [slot]);
-  return <div ref={ref} style={{textAlign:"center", margin:"15px 0"}} />;
+    window.googletag = window.googletag || { cmd: [] };
+    window.googletag.cmd.push(function () {
+      const slotObj = window.googletag.defineSlot("/23393052966/" + slot, [width, height], divId);
+      if (slotObj) {
+        slotObj.addService(window.googletag.pubads());
+        window.googletag.pubads().enableSingleRequest();
+        window.googletag.enableServices();
+        window.googletag.display(divId);
+      }
+    });
+  }, [slot, width, height, divId]);
+
+  return (
+    <div style={{ width: "100%", maxWidth: width, margin: "10px auto", overflow: "hidden", display: "flex", justifyContent: "center" }}>
+      <div id={divId} style={{ width: width, height: height, maxWidth: "100%" }}></div>
+    </div>
+  );
 }
 const WP_API = "https://985680751.online/wp-json/wp/v2/posts?per_page=100&orderby=date&order=desc&_embed"
 
@@ -1059,7 +1067,7 @@ useEffect(() => {
 ) : selectedPost ? (
         <div className="min-h-screen bg-white">
           <div style={{ maxWidth: "680px", margin: "0 auto", padding: "32px 20px" }}>
-           <AdX slot="728x90_Top" width={728} height={90} />
+           <AdX slot="300x250_InPost" width={300} height={250} />
             <h1 className="text-3xl md:text-4xl font-bold mb-2 leading-tight">{selectedPost.title}</h1>
             <p className="text-sm text-muted-foreground mb-6">{selectedPost.date ? new Date(selectedPost.date).toLocaleDateString() : ""}</p>
            
