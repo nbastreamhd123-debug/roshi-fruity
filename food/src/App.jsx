@@ -9,29 +9,22 @@ import Banana from "./assets/Banana.jpg"
 import orange from "./assets/orange.jpg"
 import fruite2 from "./assets/fruite2.jpg"
 function AdX({ slot, width, height }) {
-  const divIdRef = useRef(null);
-  if (!divIdRef.current) {
-    divIdRef.current = "adx-" + slot + "-" + Math.random().toString(36).slice(2, 7);
-  }
-  const divId = divIdRef.current;
-
+  const adRef = useRef(null);
   useEffect(() => {
-    window.googletag = window.googletag || { cmd: [] };
-    window.googletag.cmd.push(function () {
-      const slotObj = window.googletag.defineSlot("/23393052966/" + slot, [width, height], divId);
-      if (slotObj) {
-        slotObj.addService(window.googletag.pubads());
-        window.googletag.pubads().enableSingleRequest();
-        window.googletag.enableServices();
-        window.googletag.display(divId);
-      }
-    });
-  }, [slot, width, height, divId]);
-
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (e) {}
+  }, []);
   return (
-    <div style={{ width: "100%", maxWidth: width, margin: "10px auto", overflow: "hidden", display: "flex", justifyContent: "center" }}>
-      <div id={divId} style={{ width: width, height: height, maxWidth: "100%" }}></div>
-    </div>
+    <ins
+      ref={adRef}
+      className="adsbygoogle"
+      style={{ display: "block", width: "100%", maxWidth: width, margin: "10px auto", minHeight: height }}
+      data-ad-client="ca-pub-3784207584487960"
+      data-ad-slot="3277626291"
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    ></ins>
   );
 }
 const WP_API = "https://985680751.online/wp-json/wp/v2/posts?per_page=100&orderby=date&order=desc&_embed"
