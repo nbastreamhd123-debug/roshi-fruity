@@ -21,7 +21,7 @@ function AdX({ slot, width, height }) {
       className="adsbygoogle"
       style={{ display: "block", width: "100%", maxWidth: width, margin: "10px auto", minHeight: height }}
       data-ad-client="ca-pub-3784207584487960"
-      data-ad-slot="3277626291"
+      data-ad-slot={slot}
       data-ad-format="auto"
       data-full-width-responsive="true"
     ></ins>
@@ -1060,14 +1060,14 @@ useEffect(() => {
 ) : selectedPost ? (
         <div className="min-h-screen bg-white">
           <div style={{ maxWidth: "680px", margin: "0 auto", padding: "32px 20px" }}>
-           <AdX slot="300x250_InPost" width={300} height={250} />
+           <AdX slot="3277626291" width={300} height={250} />
             <h1 className="text-3xl md:text-4xl font-bold mb-2 leading-tight">{selectedPost.title}</h1>
             <p className="text-sm text-muted-foreground mb-6">{selectedPost.date ? new Date(selectedPost.date).toLocaleDateString() : ""}</p>
            
           <img src={selectedPost.image} alt={selectedPost.title} className="w-full rounded-lg mb-6" style={{ maxHeight: "380px", objectFit: "cover", display: "block", maxWidth: "680px", width: "100%", margin: "0 auto" }} />
-            <AdX slot="300x250_InPost" width={300} height={250} />
+          <AdX slot="3277626291" width={300} height={250} />
             <div className="[&>p]:mb-6 [&>p]:leading-[1.9] [&>p]:text-" dangerouslySetInnerHTML={{ __html: selectedPost.bodyHtml || selectedPost.body }} />
-<AdX slot="300x250_InPost" width={300} height={250} />
+<AdX slot="3325741067" width={300} height={250} />
 <div className="flex gap-2">
 <button
    className="btn btn-default"
