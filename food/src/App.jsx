@@ -184,6 +184,15 @@ useEffect(() => {
   if (selectedPost) window.scrollTo(0, 0);
 }, [selectedPost]);
   useEffect(() => {
+  if (selectedPost) {
+    setTimeout(() => {
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (e) {}
+    }, 800);
+  }
+}, [selectedPost]);
+  useEffect(() => {
     getWordPressPosts().then((posts) => {
       setWpPosts(posts)
       setWpLoading(false)
@@ -1064,13 +1073,13 @@ useEffect(() => {
         
             <h1 className="text-3xl md:text-4xl font-bold mb-2 leading-tight">{selectedPost.title}</h1>
             <p className="text-sm text-muted-foreground mb-6">{selectedPost.date ? new Date(selectedPost.date).toLocaleDateString() : ""}</p>
-            <AdX slot="3277626291" width={300} height={250} />
+           
            
           <img src={selectedPost.image} alt={selectedPost.title} className="w-full rounded-lg mb-6" style={{ maxHeight: "380px", objectFit: "cover", display: "block", maxWidth: "680px", width: "100%", margin: "0 auto" }} />
-            <AdX slot="3277626291" width={300} height={250} />
+           
 
             <div className="[&>p]:mb-6 [&>p]:leading-[1.9] [&>p]:text-" dangerouslySetInnerHTML={{ __html: selectedPost.bodyHtml || selectedPost.body }} />
-            <AdX slot="3325741067" width={300} height={250} />
+        
 <div className="flex gap-2">
 <button
    className="btn btn-default"
