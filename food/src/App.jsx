@@ -1086,7 +1086,20 @@ useEffect(() => {
           <img src={selectedPost.image} alt={selectedPost.title} className="w-full rounded-lg mb-6" style={{ maxHeight: "380px", objectFit: "cover", display: "block", maxWidth: "680px", width: "100%", margin: "0 auto" }} />
            
 
-            <div className="[&>p]:mb-6 [&>p]:leading-[1.9] [&>p]:text-" dangerouslySetInnerHTML={{ __html: selectedPost.bodyHtml || selectedPost.body }} />
+          {(() => {
+  const html = selectedPost.bodyHtml || selectedPost.body || "";
+  const paras = html.split("</p>");
+  const mid = Math.ceil(paras.length / 2);
+  const first = paras.slice(0, mid).join("</p>");
+  const second = paras.slice(mid).join("</p>");
+  return (
+    <>
+      <div className="[&>p]:mb-6 [&>p]:leading-[1.9]" dangerouslySetInnerHTML={{ __html: first }} />
+      <AdX slot="3277626291" width="680" height="250" />
+      <div className="[&>p]:mb-6 [&>p]:leading-[1.9]" dangerouslySetInnerHTML={{ __html: second }} />
+    </>
+  );
+})()}
         
 <div className="flex gap-2">
 <button
