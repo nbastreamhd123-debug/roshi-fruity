@@ -28,7 +28,7 @@ data-ad-layout="in-article"
     ></ins>
   );
 }
-const WP_API = "https://985680751.online/wp-json/wp/v2/posts?per_page=100&orderby=date&order=desc&_embed"
+const WP_API = "https://985680751.online/wp-json/wp/v2/posts?per_page=12&orderby=date&order=desc&_embed"
 
 // Mock data for fruits with local images
 const fruitsData = [
@@ -192,12 +192,20 @@ useEffect(() => {
     }, 800);
   }
 }, [selectedPost]);
-  useEffect(() => {
-    getWordPressPosts().then((posts) => {
-      setWpPosts(posts)
-      setWpLoading(false)
-    })
-  }, [])
+useEffect(() => {
+  const cached = localStorage.getItem("wp_posts_cache");
+  if (cached) {
+    setWpPosts(JSON.parse(cached));
+    setWpLoading(false);
+  }
+  getWordPressPosts().then((posts) => {
+    if (posts.length > 0) {
+      setWpPosts(posts);
+      localStorage.setItem("wp_posts_cache", JSON.stringify(posts));
+    }
+    setWpLoading(false);
+  });
+}, [])
   // Facebook Preview ke liye - Har post ka Title / Photo khud set hoga
   function setShareMeta(post) {
     if (!post) return
