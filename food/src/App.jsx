@@ -1084,19 +1084,22 @@ useEffect(() => {
            
            
           <img src={selectedPost.image} alt={selectedPost.title} className="w-full rounded-lg mb-6" style={{ maxHeight: "380px", objectFit: "cover", display: "block", maxWidth: "680px", width: "100%", margin: "0 auto" }} />
-           
+           <AdX slot="3277626291" width="680" height="250" />
 
-          {(() => {
+       {(() => {
   const html = selectedPost.bodyHtml || selectedPost.body || "";
   const paras = html.split("</p>");
-  const mid = Math.ceil(paras.length / 2);
-  const first = paras.slice(0, mid).join("</p>");
-  const second = paras.slice(mid).join("</p>");
+  const part = Math.ceil(paras.length / 3);
+  const first = paras.slice(0, part).join("</p>");
+  const second = paras.slice(part, part * 2).join("</p>");
+  const third = paras.slice(part * 2).join("</p>");
   return (
     <>
       <div className="[&>p]:mb-6 [&>p]:leading-[1.9]" dangerouslySetInnerHTML={{ __html: first }} />
       <AdX slot="3277626291" width="680" height="250" />
       <div className="[&>p]:mb-6 [&>p]:leading-[1.9]" dangerouslySetInnerHTML={{ __html: second }} />
+      <AdX slot="3325741067" width="680" height="250" />
+      <div className="[&>p]:mb-6 [&>p]:leading-[1.9]" dangerouslySetInnerHTML={{ __html: third }} />
     </>
   );
 })()}
